@@ -1,5 +1,6 @@
 import 'produk.dart';
 import 'transaksi.dart';
+import 'exceptions.dart';
 
 class Keranjang {
   List<Produk> isi = [];
@@ -15,13 +16,13 @@ class Keranjang {
 
   Transaksi checkout() {
     if (isi.isEmpty) {
-      throw Exception('Keranjang masih kocong tidak bisa checkout');
+      throw KeranjangKosongException('keranjang masih kosong, silakan lakukan pembelian');
     }
 
     for(final produk in isi) {
       final jumlah = (jumlahProduk[produk.kode] ?? 0);
       if(jumlah > produk.stok) {
-        throw Exception('Maaf stok tidak cukup');
+        throw StokTidakCukupExcepton('Maaf stok tidak cukup: $jumlah - ${produk.stok}');
       }
     }
 
@@ -29,8 +30,8 @@ class Keranjang {
 
     for(final produk in isi) {
       final jumlah = (jumlahProduk[produk.kode] ?? 0);
-      transaksi.tambahItem(produk, jumlah);
       produk.kurangiStok(jumlah);
+      transaksi.tambahItem(produk, jumlah);
     }
     kosongkan();
     return transaksi;

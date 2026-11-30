@@ -1,5 +1,6 @@
 import "bisa_dicetak.dart";
 import 'diskon_mixin.dart';
+import 'exceptions.dart';
 
 
 abstract class Produk with BisaDiskon implements BisaDicetak {
@@ -18,7 +19,7 @@ abstract class Produk with BisaDiskon implements BisaDicetak {
 
   void kurangiStok(int jumlah) {
     if (jumlah > _stok) {
-      throw ArgumentError("Stok tidak mencukupi");
+      throw StokTidakCukupExcepton('tersedia: ${_stok}, diminta: ${jumlah}');
     }
     _stok -= jumlah;
   }
