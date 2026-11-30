@@ -5,19 +5,8 @@ class Transaksi {
   final String idTransaksi;
   final DateTime waktu = DateTime.now();
   final List<ItemTransaksi> _item = [];
-  // List [[0]-ItemTransaksi:
-  //           produk: Produk produk:
-  //                   {instance of Produk}
-  //           jumlah: 1
-  // ]
 
   Transaksi(this.idTransaksi);
-
-  // ItemTransaksi tambahItem(Produk produk, int jumlah) {
-  //   final item = ItemTransaksi(produk, jumlah);
-  //   _item.add(item);
-  //   return item;
-  // }
 
   void tambahItem(Produk produk, int jumlah) {
     final item = ItemTransaksi(produk, jumlah);

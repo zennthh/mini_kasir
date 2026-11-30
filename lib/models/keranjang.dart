@@ -11,7 +11,6 @@ class Keranjang {
       isi.add(produk);
     }
     jumlahProduk[produk.kode] = (jumlahProduk[produk.kode] ?? 0) + jumlah;
-    // print('${produk.nama} ditambah ke keranjang (qty: $jumlah)');
   }
 
   Transaksi checkout() {
